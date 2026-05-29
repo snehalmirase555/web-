@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #111111;
+      --bg2: #181818;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.45);
+      --border: rgba(255,255,255,0.12);
+      --grad: linear-gradient(90deg, #4ade80 0%, #22d3ee 25%, #818cf8 50%, #e879f9 75%, #fb923c 100%);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Subtle animated background noise ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 110%, rgba(99,102,241,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 20%, rgba(16,185,129,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ── */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .logo svg {
+      width: 36px;
+      height: 36px;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links span {
+      color: var(--border);
+      padding: 0 4px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .app-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .app-badge:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .app-badge svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    .badge-text { line-height: 1.2; }
+    .badge-text .top { font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+    .badge-text .bot { font-size: 13px; font-weight: 500; color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      gap: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 9vw, 112px);
+      font-weight: 800;
+      line-height: 1.02;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.9s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    /* dot above i */
+    .hero-title .dot-i { position: relative; display: inline-block; }
+    .hero-title .dot-i::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22d3ee;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 440px;
+      animation: fadeUp 0.9s 0.15s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    /* ── EMAIL FORM ── */
+    .email-row {
+      display: flex;
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+      animation: fadeUp 0.9s 0.28s cubic-bezier(.16,1,.3,1) both;
+      transition: border-color 0.25s;
+    }
+
+    .email-row:focus-within {
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .email-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .email-row input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .email-row button {
+      background: var(--white);
+      color: #111;
+      border: none;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .email-row button:hover {
+      background: #e5e5e5;
+    }
+
+    /* success state */
+    .email-row button.sent {
+      background: #4ade80;
+      color: #111;
+    }
+
+    .notify-hint {
+      font-size: 13px;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.9s 0.38s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--white); }
+
+    .footer-social {
+      display: flex;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .footer-social a { margin: 0 2px; }
+    .footer-social span { color: var(--border); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      footer { padding: 20px 24px; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 40px 16px 60px; }
+      .email-row { max-width: 100%; }
+      nav { gap: 12px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <!-- Wave / ripple logo -->
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 24 Q10 12 14 24 Q18 36 22 24 Q26 12 30 24" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M6 18 Q10 6 14 18 Q18 30 22 18 Q26 6 30 18" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M6 12 Q10 0 14 12 Q18 24 22 12 Q26 0 30 12" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.25"/>
+      </svg>
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Payment</a>
+      <span>/</span>
+      <a href="#">Services</a>
+      <span>/</span>
+      <a href="#">Account</a>
+    </div>
+
+    <a href="#" class="app-badge">
+      <!-- Apple logo -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+      </svg>
+      <div class="badge-text">
+        <div class="top">Coming Soon on</div>
+        <div class="bot">App Store</div>
+      </div>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">Com<span class="dot-i">i</span>ng Soon</h1>
+
+    <p class="hero-sub">
+      From automation of people processes to creating<br>
+      an engaged and driven culture.
+    </p>
+
+    <div class="email-row" id="emailRow">
+      <input type="email" id="emailInput" placeholder="Please enter your email address" />
+      <button id="notifyBtn" onclick="handleNotify()">Notify Me</button>
+    </div>
+
+    <p class="notify-hint">-_ Notify me when App is launched _-</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#">Privacy Policy</a>
+    <div class="footer-social">
+      <a href="#">Facebook</a>
+      <span>/</span>
+      <a href="#">Instagram</a>
+      <span>/</span>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  function handleNotify() {
+    const input = document.getElementById('emailInput');
+    const btn   = document.getElementById('notifyBtn');
+    const email = input.value.trim();
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) {
+      input.style.borderRight = '2px solid #fb923c';
+      input.focus();
+      setTimeout(() => input.style.borderRight = '', 1200);
+      return;
+    }
+
+    btn.textContent = '✓ Done!';
+    btn.classList.add('sent');
+    input.value = '';
+    input.placeholder = 'You\'re on the list!';
+    input.disabled = true;
+    btn.disabled = true;
+  }
+
+  document.getElementById('emailInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleNotify();
+  });
+</script>
+</body>
+</html>
